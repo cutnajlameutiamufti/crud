@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\CatController;
+
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('cats.index');
 });
+
+Route::resource('cats', CatController::class);
